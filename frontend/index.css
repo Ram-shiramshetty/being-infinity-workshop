@@ -38,3 +38,26 @@ button{
     background-color:burlywood;
     cursor: pointer;
 }
+
+.navbar {
+    background-color:burlywood;
+    padding: 20px;
+    text-align: center;
+    border-color: black;
+    overflow: hidden;
+    border:2px solid black;
+}
+
+a{
+    
+    padding: 55px;
+    color: black;
+    text-decoration: none;
+    font-size: 20px;
+    border:1px solid black;
+    margin: 20px 20px 20px 20px;
+}
+.navbar a:hover{
+    
+    
+}
