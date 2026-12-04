@@ -32,6 +32,12 @@ function findIndex(id){
     return -1;
 }
 
+
+app.get("/api/users/random", function(req, res){
+    var randomIndex=Math.floor(Math.random()*users.length);
+    return res.json(users[randomIndex]);
+});
+
 app.get("/api/users", function(req, res){
     return res.status(200).json(users);
 })
@@ -67,6 +73,41 @@ app.post("/api/users", function(req, res){
         }
     );
 });
+
+app.patch("/api/users/:id", function(req, res){
+    var id=Number(req.params.id);
+    var index=findIndex(id);    
+    if(index===-1){
+        return res.status(404).json({
+            message:"User not found with id: " + id
+        });
+    }
+    if(req.body.name){
+        users[index].name=req.body.name;
+    }
+    if(req.body.gender){
+        users[index].gender=req.body.gender;
+    }
+    if(req.body.image){
+        users[index].image=req.body.image;
+    }
+    return res.json(users[index]);
+});
+
+app.delete("/api/users/:id", function(req, res){
+    var id=Number(req.params.id);
+    var index=findIndex(id);
+    if(index===-1){
+        return res.status(404).json({
+            message:"User not found with id: " + id
+        });
+    }
+    users.splice(index, 1);
+    return res.json({
+        message:"User deleted successfully"
+    });
+});
+
 
 app.listen(port, function(){
     console.log("The Server is running on port : http://localhost:" + port);

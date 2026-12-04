@@ -44,3 +44,21 @@ function randomUser(){
     })
 }
 
+function MyrandomUser(){
+    fetch("http://localhost:3000/api/users/random")
+    .then(function(res){
+        return res.json();
+    })
+    .then(function(data){
+        var userImage=document.getElementById("userImage");
+        var userName=document.getElementById("userName");
+        var userGender=document.getElementById("userGender");
+
+        userImage.src=data.image;
+        userName.innerHTML=data.name;
+        userGender.innerHTML=data.gender;
+    })
+    .catch(function(err){
+        console.log(err);
+    })
+}
